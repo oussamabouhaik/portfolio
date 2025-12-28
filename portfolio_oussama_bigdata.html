@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oussama Bouhaik - Portfolio Big Data & IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ffd700;
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,215,0,0.6);
+        }
+
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 20%; animation-delay: 0s; }
+        .circle:nth-child(2) { width: 60px; height: 60px; top: 60%; left: 80%; animation-delay: 2s; }
+        .circle:nth-child(3) { width: 100px; height: 100px; top: 80%; left: 10%; animation-delay: 4s; }
+        .circle:nth-child(4) { width: 50px; height: 50px; top: 30%; left: 70%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+
+        .skill-card h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .skill-card li:last-child {
+            border-bottom: none;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-card h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .project-card p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(255,215,0,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px;
+        }
+
+        .contact-container {
+            background: rgba(255,255,255,0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #ffd700;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: #ffd700;
+            color: #333;
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content .subtitle { font-size: 1.3rem; }
+            h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="bg-animation">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Oussama Bouhaik</h1>
+            <p class="subtitle">Développeur Big Data & Intelligence Artificielle</p>
+            <p>Étudiant passionné par l'analyse de données, le Machine Learning et les technologies Big Data. Transformons les données en solutions innovantes.</p>
+            <a href="#contact" class="cta-btn">Me Contacter</a>
+        </div>
+    </header>
+
+    <section id="skills">
+        <h2>Mes Compétences</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>🐍 Programmation</h3>
+                <ul>
+                    <li>Python (Pandas, NumPy)</li>
+                    <li>Node.js</li>
+                    <li>SQL / NoSQL</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>🤖 Intelligence Artificielle</h3>
+                <ul>
+                    <li>Machine Learning (scikit-learn)</li>
+                    <li>Deep Learning (Keras, TensorFlow)</li>
+                    <li>Computer Vision (OpenCV)</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>📊 Big Data</h3>
+                <ul>
+                    <li>Hadoop, Spark, Kafka</li>
+                    <li>Hive, Impala, Pig, Sqoop</li>
+                    <li>Data Streaming</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>☁️ Cloud & DevOps</h3>
+                <ul>
+                    <li>Microsoft Azure</li>
+                    <li>Docker</li>
+                    <li>Git / GitHub</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>📈 Data Visualization</h3>
+                <ul>
+                    <li>Power BI</li>
+                    <li>Matplotlib, Grafana</li>
+                    <li>Dashboards interactifs</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>🔧 ETL & Tools</h3>
+                <ul>
+                    <li>KNIME, Talend</li>
+                    <li>Excel, PowerPoint</li>
+                    <li>Jira (Agile)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Mes Projets</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>🔍 Pipeline ETL - Analyse des Ventes</h3>
+                <p>Extraction de données Excel, transformation via KNIME, visualisation Power BI pour analyser les tendances de ventes.</p>
+                <div>
+                    <span class="project-tag">Python</span>
+                    <span class="project-tag">KNIME</span>
+                    <span class="project-tag">Power BI</span>
+                    <span class="project-tag">SQL</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>🎭 Reconnaissance Faciale AI</h3>
+                <p>Système de pointeuse intelligente basé sur Deep Learning avec OpenCV et MediaPipe. Précision > 85%.</p>
+                <div>
+                    <span class="project-tag">Deep Learning</span>
+                    <span class="project-tag">OpenCV</span>
+                    <span class="project-tag">Keras</span>
+                    <span class="project-tag">CNN</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>🚗 Traffic Monitoring Big Data</h3>
+                <p>Architecture Big Data temps réel : Kafka, Spark Streaming, Hadoop HDFS, visualisation Power BI. Déploiement Docker.</p>
+                <div>
+                    <span class="project-tag">Kafka</span>
+                    <span class="project-tag">Spark</span>
+                    <span class="project-tag">Hadoop</span>
+                    <span class="project-tag">Docker</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>🤖 Bot Automation E-commerce</h3>
+                <p>Bot d'automatisation pour upload massif de produits. Gestion des images, descriptions et prix via API REST.</p>
+                <div>
+                    <span class="project-tag">Python</span>
+                    <span class="project-tag">Selenium</span>
+                    <span class="project-tag">API REST</span>
+                    <span class="project-tag">Freelance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contactez-moi</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📞</div>
+                    <h3>Téléphone</h3>
+                    <a href="tel:+212642196542">+212 642196542</a>
+                </div>
+
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:oussamabouhaik04@gmail.com">oussamabouhaik04@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📍</div>
+                    <h3>Localisation</h3>
+                    <p>Berrechid, Maroc</p>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/oussama-bouhaik-856116348/" target="_blank" class="social-btn" title="LinkedIn">💼</a>
+                <a href="https://github.com/oussama-bouhaik" target="_blank" class="social-btn" title="GitHub">💻</a>
+                <a href="mailto:oussamabouhaik04@gmail.com" class="social-btn" title="Email">✉️</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Oussama Bouhaik - Développeur Big Data & IA</p>
+        <p>Fait avec ❤️ et beaucoup de ☕</p>
+    </footer>
+
+</body>
+</html>
